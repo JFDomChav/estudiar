@@ -1,0 +1,13 @@
+[package]
+name = "estudiar-store-sqlite"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Implementación del contrato ChatStore sobre SQLite cifrada (SQLCipher)."
+
+[dependencies]
+estudiar-core.workspace = true
+chrono.workspace = true
+hex.workspace = true
+rusqlite.workspace = true
+serde_json.workspace = true

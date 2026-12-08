@@ -1,0 +1,198 @@
+/* Cabecera de la conversación. */
+
+.topbar {
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: var(--topbar-height);
+  padding: 0 1.15rem;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  backdrop-filter: blur(12px);
+  transition:
+    height var(--medium) var(--ease),
+    padding var(--medium) var(--ease),
+    opacity var(--fast) var(--ease),
+    border-color var(--fast) var(--ease);
+}
+
+.topbar__hamburger {
+  display: inline-grid;
+}
+
+.app--topbar-collapsed .topbar {
+  height: 0;
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+  border-bottom-color: transparent;
+  border-bottom-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.topbar__titles {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.topbar__title {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar__subtitle {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Control de tamaño de texto ----------------------------------------------- */
+
+.zoom {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.15rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+}
+
+.zoom__btn {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-soft);
+  transition: background-color var(--fast) var(--ease);
+}
+
+.zoom__btn:hover:not(:disabled) {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.zoom__btn:disabled {
+  opacity: 0.35;
+}
+
+.zoom__value {
+  min-width: 3rem;
+  height: 1.8rem;
+  padding: 0 0.25rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.zoom__value:hover {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+/* Menú de opciones --------------------------------------------------------- */
+
+.menu {
+  position: relative;
+}
+
+.menu__panel {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  z-index: 30;
+  width: 14.5rem;
+  padding: 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  animation: pop-in var(--fast) var(--ease);
+}
+
+.menu__item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.62rem 0.6rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  text-align: left;
+}
+
+.menu__item:hover {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.menu__item--danger {
+  color: var(--danger);
+}
+
+.menu__item--danger:hover {
+  background: var(--danger-soft);
+  color: var(--danger-strong);
+}
+
+@media (max-width: 860px) {
+  .topbar {
+    height: 3.9rem;
+    padding: 0 0.75rem;
+  }
+
+  .topbar__hamburger {
+    display: inline-grid;
+  }
+
+  .topbar__title {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .zoom__value {
+    min-width: 2.55rem;
+    font-size: 0.66rem;
+  }
+
+  .zoom__btn {
+    width: 1.65rem;
+    height: 1.65rem;
+  }
+
+  .topbar__actions {
+    gap: 0.3rem;
+  }
+}

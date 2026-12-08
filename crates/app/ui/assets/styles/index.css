@@ -1,0 +1,22 @@
+/* Punto de entrada de estilos.
+ *
+ * Cada pieza vive en su propio fichero para poder añadir o sustituir partes de
+ * la interfaz sin tocar el resto.
+ */
+
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./layout.css");
+@import url("./components/controls.css");
+@import url("./components/boot.css");
+@import url("./components/sidebar.css");
+@import url("./components/topbar.css");
+@import url("./components/chat.css");
+@import url("./components/composer.css");
+@import url("./components/markdown.css");
+@import url("./components/dialog.css");
+@import url("./components/tabs.css");
+@import url("./components/selection.css");
+@import url("./components/settings.css");
+@import url("./components/toast.css");
+@import url("./components/unlock.css");

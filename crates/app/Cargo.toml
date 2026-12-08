@@ -1,0 +1,35 @@
+[package]
+name = "estudiar-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Aplicación de chat de estudio: composición de módulos, interfaz web y CLI."
+
+[[bin]]
+name = "estudiar"
+path = "src/main.rs"
+
+[dependencies]
+estudiar-core.workspace = true
+estudiar-crypto.workspace = true
+estudiar-store-sqlite.workspace = true
+estudiar-llm.workspace = true
+estudiar-modalities.workspace = true
+estudiar-context.workspace = true
+estudiar-tools.workspace = true
+estudiar-rag.workspace = true
+estudiar-memory.workspace = true
+anyhow.workspace = true
+axum.workspace = true
+chrono.workspace = true
+dirs.workspace = true
+dotenvy.workspace = true
+include_dir.workspace = true
+rfd.workspace = true
+rpassword.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+async-trait.workspace = true

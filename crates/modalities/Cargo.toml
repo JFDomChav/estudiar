@@ -1,0 +1,9 @@
+[package]
+name = "estudiar-modalities"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Modalidades pedagógicas (maestro, socrática, examen) tras el contrato Modality."
+
+[dependencies]
+estudiar-core.workspace = true

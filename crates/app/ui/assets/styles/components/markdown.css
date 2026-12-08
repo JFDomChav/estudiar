@@ -1,0 +1,451 @@
+/* Contenido enriquecido de las respuestas. */
+
+.prose {
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.68;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+.prose p {
+  margin: 0 0 0.8em;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  margin: 1.25em 0 0.5em;
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.prose h1 {
+  font-size: 1.35rem;
+}
+
+.prose h2 {
+  font-size: 1.2rem;
+}
+
+.prose h3 {
+  font-size: 1.06rem;
+}
+
+.prose h4 {
+  font-size: 0.98rem;
+}
+
+.prose strong {
+  font-weight: 680;
+}
+
+.prose em {
+  font-style: italic;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 0.85em;
+  padding-left: 1.35em;
+}
+
+.prose li {
+  margin: 0.25em 0;
+}
+
+.prose li > ul,
+.prose li > ol {
+  margin: 0.25em 0;
+}
+
+.prose blockquote {
+  margin: 0.9em 0;
+  padding: 0.6rem 0.9rem;
+  border-left: 3px solid var(--brand);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--brand-softer);
+  color: var(--text-soft);
+}
+
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.prose hr {
+  margin: 1.3em 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.prose a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-color: var(--border-brand);
+  text-underline-offset: 2px;
+}
+
+.prose a:hover {
+  text-decoration-color: var(--brand);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
+.prose code {
+  padding: 0.12em 0.36em;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  background: var(--surface-sunken);
+  color: var(--brand-ink);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+}
+
+.prose pre {
+  margin: 0;
+  padding: 0.85rem 0.95rem;
+  overflow-x: auto;
+  background: var(--surface-code);
+  tab-size: 4;
+}
+
+.prose pre code {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+/* Bloques de código con cabecera ------------------------------------------ */
+
+.code-block {
+  margin: 0.9em 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-code);
+}
+
+.code-block__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.45rem 0.35rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-code-head);
+}
+
+.code-block__lang {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.code-block__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.5rem;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.code-block__copy:hover {
+  background: var(--surface);
+  color: var(--text-soft);
+}
+
+.code-block__copy.is-copied {
+  color: var(--success);
+}
+
+.hljs {
+  padding: 0;
+  background: transparent;
+}
+
+/* Razonamiento plegable ----------------------------------------------------- */
+
+.reasoning {
+  margin: 0 0 0.95em;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+}
+
+.reasoning__summary {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.45rem;
+  padding: 0.4rem 0.75rem;
+  color: var(--text-soft);
+  font-size: 0.78rem;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.reasoning__summary::-webkit-details-marker {
+  display: none;
+}
+
+.reasoning__summary:hover {
+  background: var(--surface-sunken);
+}
+
+.reasoning__summary:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+.reasoning__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--brand);
+}
+
+.reasoning__label {
+  flex: none;
+}
+
+.reasoning__preview {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reasoning__chevron {
+  display: inline-flex;
+  flex: none;
+  margin-left: auto;
+  transition: transform var(--fast) var(--ease);
+}
+
+.reasoning[open] .reasoning__chevron {
+  transform: rotate(180deg);
+}
+
+.reasoning[open] .reasoning__preview {
+  display: none;
+}
+
+.reasoning__body {
+  padding: 0 0.9rem 0.55rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-soft);
+  font-size: 0.88rem;
+}
+
+.reasoning__body .prose {
+  font-size: 0.88rem;
+  color: var(--text-soft);
+}
+
+.reasoning__body .prose > :first-child {
+  margin-top: 0.7rem;
+}
+
+.reasoning__body .prose > :last-child {
+  margin-bottom: 0.2rem;
+}
+
+/* Tablas ------------------------------------------------------------------- */
+
+.table-block {
+  margin: 0.9em 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.table-block__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.3rem 0.35rem 0.3rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-soft);
+}
+
+.table-block__label {
+  color: var(--text-muted);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.table-block__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.22rem 0.45rem;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+}
+
+.table-block__copy:hover {
+  background: var(--surface);
+  color: var(--text-soft);
+}
+
+.table-block__copy.is-copied {
+  color: var(--success);
+}
+
+.table-wrap {
+  margin: 0;
+  overflow-x: auto;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.prose th,
+.prose td {
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  background: var(--surface-soft);
+  color: var(--text-soft);
+  font-weight: 650;
+}
+
+.prose tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Fórmulas ----------------------------------------------------------------- */
+
+.prose .katex {
+  font-size: 1.06em;
+}
+
+.prose .katex-display {
+  margin: 1.05em 0;
+  padding: 0.45rem 0.2rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.prose .katex-display > .katex {
+  white-space: normal;
+}
+
+.prose .katex-error {
+  color: var(--danger);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+.math-block {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 1.05em 0;
+  padding: 0.2rem 0.2rem 0.2rem 0.45rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  transition:
+    border-color var(--fast) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+
+.math-block:hover,
+.math-block:focus-within {
+  border-color: var(--border);
+  background: var(--surface-soft);
+}
+
+.math-block .katex-display {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.math-block__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex: none;
+  padding: 0.22rem 0.4rem;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.66rem;
+  opacity: 0;
+  transition: opacity var(--fast) var(--ease);
+}
+
+.math-block:hover .math-block__copy,
+.math-block:focus-within .math-block__copy {
+  opacity: 1;
+}
+
+.math-block__copy:hover {
+  background: var(--surface);
+  color: var(--text-soft);
+}
+
+.math-block__copy.is-copied {
+  color: var(--success);
+}
+
+@media (hover: none) {
+  .math-block__copy {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 860px) {
+  .prose {
+    font-size: 0.94rem;
+  }
+
+  .prose pre code {
+    font-size: 0.79rem;
+  }
+}

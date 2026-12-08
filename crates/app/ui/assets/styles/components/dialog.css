@@ -1,0 +1,125 @@
+/* Diálogos modales. */
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(92vw, 36rem);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.dialog--sm {
+  width: min(92vw, 26rem);
+}
+
+.dialog--lg {
+  width: min(94vw, 46rem);
+}
+
+.dialog::backdrop {
+  background: rgba(19, 30, 27, 0.44);
+  backdrop-filter: blur(3px);
+  animation: fade-in var(--fast) var(--ease);
+}
+
+.dialog__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: min(88dvh, 52rem);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  animation: dialog-in var(--medium) var(--ease);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem) scale(0.985);
+  }
+}
+
+.dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 1.2rem 1.3rem 0.7rem;
+}
+
+.dialog__heading {
+  min-width: 0;
+}
+
+.dialog__title {
+  color: var(--text);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+.dialog__description {
+  margin-top: 0.25rem;
+  color: var(--text-muted);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.dialog__close {
+  margin: -0.2rem -0.25rem 0 0;
+}
+
+.dialog__body {
+  padding: 0.4rem 1.3rem 1.15rem;
+  overflow-y: auto;
+}
+
+.dialog__message {
+  color: var(--text-soft);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.dialog__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.9rem 1.3rem max(0.95rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--surface-soft);
+}
+
+.new-session {
+  display: block;
+}
+
+@media (max-width: 560px) {
+  .dialog {
+    width: calc(100vw - 1.2rem);
+  }
+
+  .dialog__head {
+    padding: 1rem 1rem 0.6rem;
+  }
+
+  .dialog__body {
+    padding: 0.3rem 1rem 1rem;
+  }
+
+  .dialog__footer {
+    padding: 0.8rem 1rem max(0.8rem, env(safe-area-inset-bottom));
+  }
+
+  .dialog__footer .btn {
+    flex: 1;
+  }
+}

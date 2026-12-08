@@ -1,0 +1,9 @@
+[package]
+name = "estudiar-context"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Construcción determinista del prompt: presupuestos, bloques y cache de prefijo."
+
+[dependencies]
+estudiar-core.workspace = true

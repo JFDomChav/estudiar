@@ -1,0 +1,51 @@
+# Estudiar en la laptop.
+# La imagen y los volúmenes ya fueron migrados desde Docker Desktop.
+#
+# Uso desde Windows:
+#   cd C:\Users\user\Desktop\Proyectos\Estudiar
+#   (2026-11-14: sin variables de IP; bind 0.0.0.0 + firewall por interfaz)
+#   docker -H ssh://root@laptop compose -f compose.laptop.yml up -d
+
+name: estudiar
+
+services:
+  app:
+    image: estudiar-rust-builder:latest
+    container_name: estudiar-dev
+    restart: unless-stopped
+    command:
+      [
+        "/app/target/release/estudiar",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "7374",
+      ]
+    env_file:
+      - .env
+    environment:
+      ESTUDIAR_HOST: 0.0.0.0
+      ESTUDIAR_PORT: "7374"
+      ESTUDIAR_NO_BROWSER: "1"
+      ESTUDIAR_DB: /data/estudiar.db
+    ports:
+      - target: 7374
+        published: "7374"
+        host_ip: "0.0.0.0"
+        protocol: tcp
+    volumes:
+      - estudiar-target:/app/target
+      - estudiar-data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  estudiar-target:
+    external: true
+    name: estudiar-target
+  estudiar-data:
+    external: true
+    name: estudiar-data

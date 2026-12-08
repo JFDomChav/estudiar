@@ -1,0 +1,134 @@
+/* Estructura general de la aplicación. */
+
+.app-root {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.main {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* Controles flotantes cuando la cabecera está plegada. */
+.app-controls {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.75rem;
+  z-index: 25;
+  display: none;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.15rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(10px);
+}
+
+.app--topbar-collapsed .app-controls {
+  display: flex;
+}
+
+.app-controls .app-controls__btn {
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+}
+
+.chat-view {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.chat-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(
+      62rem 34rem at 68% -18%,
+      rgba(15, 118, 110, 0.075),
+      transparent 62%
+    ),
+    radial-gradient(
+      46rem 28rem at 8% 108%,
+      rgba(181, 71, 8, 0.035),
+      transparent 60%
+    ),
+    var(--bg);
+}
+
+.chat-container {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 2rem 1.5rem 0.5rem;
+}
+
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.55rem;
+  padding-bottom: 1.4rem;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  border: 0;
+  background: rgba(20, 30, 27, 0.42);
+  backdrop-filter: blur(2px);
+  animation: fade-in var(--fast) var(--ease);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .sidebar-backdrop {
+    display: block;
+  }
+
+  .app-controls {
+    top: max(0.35rem, env(safe-area-inset-top));
+    right: 0.6rem;
+  }
+
+  .chat-container {
+    padding: 1.4rem 1rem 0.5rem;
+  }
+
+  .chat-list {
+    gap: 1.35rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-container {
+    padding: 1rem 0.8rem 0.4rem;
+  }
+}

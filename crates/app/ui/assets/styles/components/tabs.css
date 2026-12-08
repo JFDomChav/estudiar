@@ -1,0 +1,76 @@
+/* Pestañas de conversación: la principal y sus chats de dudas. */
+
+.chat-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex: none;
+  min-height: 2.45rem;
+  padding: 0.3rem 1.15rem 0;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chat-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/* Los controles flotantes de la cabecera plegada viven en la esquina superior
+ * derecha; reservamos su espacio para que no tapen la última pestaña. */
+.app--topbar-collapsed .chat-tabs {
+  padding-right: 5rem;
+}
+
+.chat-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 15rem;
+  padding: 0.42rem 0.7rem;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 550;
+  white-space: nowrap;
+  transition:
+    background-color var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease);
+}
+
+.chat-tab:hover {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.chat-tab.is-active {
+  border-color: var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 650;
+}
+
+.chat-tab--fork .icon {
+  color: var(--brand);
+}
+
+.chat-tab__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 860px) {
+  .chat-tabs {
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+  }
+
+  .chat-tab {
+    max-width: 11rem;
+  }
+}

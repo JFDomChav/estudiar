@@ -1,0 +1,60 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core",
+    "crates/crypto",
+    "crates/store-sqlite",
+    "crates/llm",
+    "crates/modalities",
+    "crates/context",
+    "crates/tools",
+    "crates/rag",
+    "crates/memory",
+    "crates/app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Chat de estudio con persistencia SQL cifrada y arquitectura modular por contratos."
+
+[workspace.dependencies]
+# Crates internos (contratos + implementaciones).
+estudiar-core = { path = "crates/core" }
+estudiar-crypto = { path = "crates/crypto" }
+estudiar-store-sqlite = { path = "crates/store-sqlite" }
+estudiar-llm = { path = "crates/llm" }
+estudiar-modalities = { path = "crates/modalities" }
+estudiar-context = { path = "crates/context" }
+estudiar-tools = { path = "crates/tools" }
+estudiar-rag = { path = "crates/rag" }
+estudiar-memory = { path = "crates/memory" }
+
+# Dependencias externas.
+anyhow = "1.0.104"
+argon2 = "0.6.0"
+async-trait = "0.1.92"
+axum = "0.8"
+chrono = { version = "0.4.45", features = ["serde"] }
+dirs = "7.0.0"
+dotenvy = "0.15"
+hex = "0.4.3"
+include_dir = "0.7"
+rand = "0.10.3"
+regex = "1.11"
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "http2", "native-tls"] }
+rfd = { version = "0.18.0", default-features = false, features = ["xdg-portal"] }
+rpassword = "7.5.4"
+rusqlite = { version = "0.41.1", features = ["bundled-sqlcipher"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "io-std", "io-util", "net", "sync"] }
+uuid = { version = "1.29.0", features = ["v4", "serde"] }
+zeroize = { version = "1.9.1", features = ["derive"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true

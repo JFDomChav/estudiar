@@ -1,0 +1,14 @@
+target/
+target-windows/
+dist/
+.git/
+.gitignore
+*.db
+*.salt
+/data
+README.md
+
+# Secretos locales: nunca deben enviarse al contexto de compilación.
+.env
+.env.*
+!.env.example

@@ -1,0 +1,93 @@
+/* Tokens de diseño.
+ *
+ * Cada tema define el mismo conjunto de variables. Para añadir uno nuevo,
+ * duplica el bloque [data-theme="light"], cámbiale el nombre y ajusta los
+ * valores; después regístralo en assets/js/features/theme.js.
+ */
+
+:root {
+  color-scheme: light;
+  --ui-scale: 1;
+
+  /* Superficies */
+  --bg: #f6f5f1;
+  --bg-soft: #f0efe9;
+  --surface: #ffffff;
+  --surface-soft: #f4f3ee;
+  --surface-sunken: #ecebe4;
+  --surface-code: #f8fafc;
+  --surface-code-head: #f1f5f9;
+
+  /* Texto */
+  --text: #202725;
+  --text-soft: #52605c;
+  --text-muted: #7d8984;
+  --text-faint: #9aa39f;
+  --text-inverse: #ffffff;
+
+  /* Marca */
+  --brand: #0f766e;
+  --brand-strong: #0b5f58;
+  --brand-ink: #0a4a45;
+  --brand-soft: #e5f4f0;
+  --brand-softer: #f0faf7;
+
+  /* Estados */
+  --danger: #b42318;
+  --danger-strong: #911b12;
+  --danger-soft: #fef3f2;
+  --success: #067647;
+  --success-soft: #ecfdf3;
+  --warning: #b54708;
+  --warning-soft: #fffaeb;
+
+  /* Bordes y sombras */
+  --border: #e4e2db;
+  --border-strong: #d2cfc6;
+  --border-brand: #b9e2d9;
+  --shadow-xs: 0 1px 2px rgba(25, 38, 34, 0.05);
+  --shadow-sm: 0 2px 6px rgba(25, 38, 34, 0.06);
+  --shadow-md: 0 14px 40px -18px rgba(25, 38, 34, 0.28);
+  --shadow-lg: 0 28px 70px -24px rgba(20, 32, 29, 0.35);
+
+  /* Formas */
+  --radius-xs: 0.45rem;
+  --radius-sm: 0.65rem;
+  --radius-md: 0.9rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.6rem;
+  --radius-full: 999px;
+
+  /* Tipografía */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "Cascadia Code", "Cascadia Mono",
+    Consolas, "Liberation Mono", monospace;
+
+  /* Medidas */
+  --sidebar-width: 18.5rem;
+  --content-max: 48rem;
+  --topbar-height: 4.25rem;
+
+  /* Movimiento */
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --fast: 120ms;
+  --medium: 220ms;
+}
+
+/* Tema oscuro (preparado; aún no se ofrece en la interfaz).
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121614;
+  --bg-soft: #171d1a;
+  --surface: #1a211e;
+  --surface-soft: #202823;
+  --surface-sunken: #26302b;
+  --text: #edf2ef;
+  --text-soft: #b8c4be;
+  --text-muted: #8b9992;
+  --border: #2b3530;
+  --brand: #3cc7b0;
+  ...
+}
+*/

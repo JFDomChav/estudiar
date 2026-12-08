@@ -1,0 +1,12 @@
+[package]
+name = "estudiar-crypto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Derivación de clave (Argon2id) y almacén de sal para la base cifrada."
+
+[dependencies]
+estudiar-core.workspace = true
+argon2.workspace = true
+rand.workspace = true
+zeroize.workspace = true

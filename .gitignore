@@ -1,0 +1,29 @@
+# Artefactos de compilación
+/target
+/target-windows
+/dist
+**/*.rs.bk
+
+# Datos locales: la base cifrada y su sal NUNCA deben versionarse.
+*.db
+*.db-salt
+*.salt
+/data
+
+# Entorno
+.env
+.env.*
+
+# Editor / SO
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secretos y artefactos
+.env
+dist/
+target/
+target-windows/
+.playwright-mcp/
+

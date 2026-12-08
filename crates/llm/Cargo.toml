@@ -1,0 +1,17 @@
+[package]
+name = "estudiar-llm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Implementaciones del contrato LlmProvider (OpenAI-compatible y simulado)."
+
+[dependencies]
+estudiar-core.workspace = true
+async-trait.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "net", "io-util"] }
